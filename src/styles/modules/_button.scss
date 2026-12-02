@@ -8,7 +8,7 @@
   padding-inline: 24px;
   border: 0;
   border-radius: 28px;
-  color: var(--color-ink-strong);
+  color: var(--color-page);
   background-color: var(--color-accent);
   font: inherit;
   font-weight: 600;
@@ -20,12 +20,12 @@
     transform 100ms ease;
 
   &:hover {
-    background-color: #e87912;
+    background-color: var(--color-accent-hover);
   }
 
   &:active {
     transform: scale(0.97);
-    background-color: #d96808;
+    background-color: var(--color-accent-hover);
   }
 
   &:focus-visible {
