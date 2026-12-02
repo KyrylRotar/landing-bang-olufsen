@@ -1,0 +1,27 @@
+.campaign-banner {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  background-color: #37332f;
+
+  @media (width >= 744px) {
+    height: 480px;
+  }
+
+  @media (width >= 1260px) {
+    height: 560px;
+  }
+
+  &__picture {
+    display: block;
+    height: 100%;
+  }
+
+  &__picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 54%;
+  }
+}

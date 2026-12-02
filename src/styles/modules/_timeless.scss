@@ -1,0 +1,57 @@
+@use '../abstracts' as *;
+
+.timeless {
+  padding-block: 80px;
+  background-color: var(--color-timeless);
+
+  @include mq(tablet) {
+    padding-block: 112px;
+  }
+
+  &__inner {
+    display: grid;
+    align-items: center;
+    min-height: 260px;
+
+    @include mq(tablet) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    @include mq(desktop) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  &__content {
+    @include mq(tablet) {
+      grid-column: 2 / span 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: 3 / span 8;
+    }
+  }
+
+  &__eyebrow {
+    margin: 0 0 16px;
+    color: var(--color-ink-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    max-width: 15ch;
+    margin: 0;
+    color: var(--color-ink-strong);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    line-height: 1.08;
+  }
+
+  &__description {
+    max-width: 54ch;
+    margin: 20px 0 28px;
+    color: var(--color-ink-muted);
+  }
+}
