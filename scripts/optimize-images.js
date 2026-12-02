@@ -15,6 +15,7 @@ const sourceDirectory = path.join(
   'source',
 );
 const outputDirectory = path.join(projectRoot, 'public', 'images');
+const targetWidths = [400, 800, 1200];
 
 await fs.mkdir(outputDirectory, { recursive: true });
 
@@ -41,11 +42,40 @@ for (const entry of sourceFiles) {
     );
   }
 
-  const result = optimize(source, {
-    path: sourcePath,
-    multipass: true,
-  });
+  const rootTag = source.match(/<svg\b[^>]*>/)?.[0];
+  const width = Number(rootTag?.match(/\bwidth=["']([\d.]+)/)?.[1]);
+  const height = Number(rootTag?.match(/\bheight=["']([\d.]+)/)?.[1]);
 
-  await fs.writeFile(path.join(outputDirectory, entry.name), result.data);
-  console.log(`Optimized ${entry.name}`);
+  if (!width || !height) {
+    throw new Error(`${entry.name} must define numeric SVG width and height.`);
+  }
+
+  const widths = targetWidths.filter((targetWidth) => targetWidth < width);
+  widths.push(width);
+
+  for (const targetWidth of [...new Set(widths)]) {
+    const targetHeight = Math.round((height * targetWidth) / width);
+    const responsiveSvg = source.replace(
+      rootTag,
+      rootTag
+        .replace(/\bwidth=["'][^"']+["']/, `width="${targetWidth}"`)
+        .replace(/\bheight=["'][^"']+["']/, `height="${targetHeight}"`),
+    );
+    const result = optimize(responsiveSvg, {
+      path: sourcePath,
+      multipass: true,
+    });
+
+    await fs.writeFile(
+      path.join(
+        outputDirectory,
+        `${path.parse(entry.name).name}-${targetWidth}.svg`,
+      ),
+      result.data,
+    );
+  }
+
+  console.log(
+    `Optimized ${entry.name} at ${[...new Set(widths)].join(', ')}px`,
+  );
 }

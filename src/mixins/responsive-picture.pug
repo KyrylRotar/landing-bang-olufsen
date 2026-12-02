@@ -1,0 +1,15 @@
+mixin responsive-picture(image, alt, width, height, candidates, sizes, className, priority = false)
+  - const srcset = candidates.map((candidate) => `images/${image}-${candidate}.svg ${candidate}w`).join(', ');
+  picture(class=className)
+    source(type='image/svg+xml', srcset=srcset, sizes=sizes)
+    img(
+      src=`images/${image}-${width}.svg`,
+      srcset=srcset,
+      sizes=sizes,
+      alt=alt,
+      width=width,
+      height=height,
+      loading=priority ? 'eager' : 'lazy',
+      fetchpriority=priority ? 'high' : 'auto',
+      decoding='async'
+    )

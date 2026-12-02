@@ -1,0 +1,5 @@
+mixin grid-item(mobileSpan, tabletSpan, desktopSpan)
+  .l-grid__item(
+    class=`l-grid__item--span-${mobileSpan} l-grid__item--tablet-${tabletSpan} l-grid__item--desktop-${desktopSpan}`
+  )
+    block

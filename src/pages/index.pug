@@ -4,7 +4,14 @@ block append meta
   meta(name='description', content='Bang & Olufsen landing page')
 
 block content
+  include ../mixins/responsive-picture.pug
+  include ../mixins/grid-item.pug
+
+  - const recommendedProducts = [{ image: 'recommended-product-01', name: 'Wireless speaker', alt: 'Bang & Olufsen wireless speaker' }, { image: 'recommended-product-02', name: 'Wireless headphones', alt: 'Bang & Olufsen wireless headphones' }, { image: 'recommended-product-03', name: 'Soundbar', alt: 'Bang & Olufsen soundbar' }, { image: 'recommended-product-04', name: 'Portable speaker', alt: 'Bang & Olufsen portable speaker' }]
+
   include ../components/header.pug
   include ../components/menu-overlay.pug
 
   main
+    include ../components/hero.pug
+    include ../components/recommended.pug
