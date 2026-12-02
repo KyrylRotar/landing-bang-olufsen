@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+@use 'sass:map';
+
+.l-container {
+  width: 100%;
+  max-width: map.get(map.get($grid, desktop), max-width);
+  margin-inline: auto;
+  padding-inline: map.get(map.get($grid, mobile), margin);
+
+  @include mq(tablet) {
+    padding-inline: map.get(map.get($grid, tablet), margin);
+  }
+
+  @include mq(desktop) {
+    padding-inline: map.get(map.get($grid, desktop), margin);
+  }
+}

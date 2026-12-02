@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+@use 'sass:map';
+
+.l-grid {
+  --l-grid-columns: #{map.get(map.get($grid, mobile), columns)};
+  --l-grid-gap: #{map.get(map.get($grid, mobile), gap)};
+
+  display: grid;
+  grid-template-columns: repeat(var(--l-grid-columns), minmax(0, 1fr));
+  gap: var(--l-grid-gap);
+
+  @include mq(tablet) {
+    --l-grid-columns: #{map.get(map.get($grid, tablet), columns)};
+    --l-grid-gap: #{map.get(map.get($grid, tablet), gap)};
+  }
+
+  @include mq(desktop) {
+    --l-grid-columns: #{map.get(map.get($grid, desktop), columns)};
+    --l-grid-gap: #{map.get(map.get($grid, desktop), gap)};
+  }
+
+  &--debug {
+    > * {
+      outline: 1px solid rgb(252 70 70 / 40%);
+      outline-offset: -1px;
+    }
+  }
+}
