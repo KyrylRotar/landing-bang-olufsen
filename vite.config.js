@@ -26,6 +26,16 @@ const renamePugHtmlOutput = () => ({
 
 export default ({ command, isPreview }) => ({
   base: command === 'serve' && !isPreview ? '/' : '/landing-bang-olufsen/',
+  build: {
+    rolldownOptions: {
+      output: {
+        assetFileNames: (assetInfo) =>
+          assetInfo.name?.endsWith('.css')
+            ? 'assets/main.css'
+            : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
   plugins: [
     vituum({
       imports: {
