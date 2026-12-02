@@ -7,28 +7,15 @@
 
   &__aside {
     display: contents;
-
-    @include mq(desktop) {
-      display: block;
-      grid-column: 1 / span 4;
-    }
   }
 
   &__intro {
     display: contents;
-
-    @include mq(desktop) {
-      display: block;
-    }
   }
 
   &__eyebrow,
   &__description {
     display: none;
-
-    @include mq(desktop) {
-      display: block;
-    }
   }
 
   &__title {
@@ -40,6 +27,7 @@
 
     @include mq(desktop) {
       order: initial;
+      grid-column: 1 / span 6;
     }
   }
 
@@ -51,7 +39,8 @@
     font-style: normal;
 
     @include mq(desktop) {
-      margin-top: 32px;
+      grid-column: 8 / span 4;
+      grid-row: 2;
     }
   }
 
@@ -91,7 +80,8 @@
 
     @include mq(desktop) {
       order: initial;
-      grid-column: 6 / span 7;
+      grid-column: 1 / span 6;
+      grid-row: 2;
     }
   }
 
