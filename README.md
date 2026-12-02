@@ -1,111 +1,129 @@
-# Bang & Olufsen
+# Варіант 1: Bang & Olufsen
 
-Responsive landing page built with Vite, Pug and SCSS.
+Навчальний адаптивний лендінг, реалізований за методологіями **BEM + SMACSS**
+на Vite, Pug і SCSS.
 
-## Requirements and commands
+| Ресурс             | Посилання / стан                                                                                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Макет Figma B&O v2 | URL для перегляду не був наданий; додати share-посилання з Figma                                                                                               |
+| GitHub Pages       | [kyrylrotar.github.io/landing-bang-olufsen](https://kyrylrotar.github.io/landing-bang-olufsen/) — наразі повертає 404, деплой заблокований налаштуванням Pages |
+| Репозиторій        | [KyrylRotar/landing-bang-olufsen](https://github.com/KyrylRotar/landing-bang-olufsen)                                                                          |
 
-- Node.js 20.19+ or 22.12+
-- npm
+## Запуск і перевірки
+
+Потрібні Node.js 20.19+ або 22.12+ та npm.
 
 ```sh
 npm install
 npm run dev
 npm run build
 npm run preview
-npm run images
+npm run lint
 npm run format
-npm run lint
+npm run images
 ```
 
-Place self-contained SVG images in `src/assets/images/source/`. The `images`
-command optimizes SVG files and copies responsive SVG variants to
-`public/images/`. Photographic assets are SVG wrappers containing embedded
-image data; they remain SVG files and do not produce separate raster files.
+`npm run lint` запускає Stylelint і перевірку Prettier (`prettier --check .`).
+`npm run format` форматує файли Prettier. GitHub Actions збирає та розгортає
+сайт у Pages; перед деплоєм у **Settings → Pages → Build and deployment →
+Source** потрібно вибрати **GitHub Actions**.
 
-## Architecture
+## Декомпозиція сторінки за BEM
 
-Pug pages compose reusable components and mixins; SCSS follows a lightweight
-SMACSS structure:
+| Блок                    | Основні елементи / призначення                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `header`                | `header__brand`, `header__actions`, `header__phone-link`, `header__menu-open`; навігація без власного JavaScript |
+| `menu-overlay`          | `menu-overlay__container`, `menu-overlay__list`, `menu-overlay__link`, `menu-overlay__close`                     |
+| `hero`                  | `hero__picture`, `hero__content`, `hero__title`, `hero__link`                                                    |
+| `recommended`           | `recommended__grid`, `recommended__card`, `recommended__picture`, `recommended__name`                            |
+| `categories`            | `categories__grid`, `categories__card`, `categories__picture`, `categories__button`                              |
+| `button`                | Спільні стани кнопок: default, hover, pressed, focus                                                             |
+| `campaign-banner`       | Повноширинне промозображення фіксованої висоти                                                                   |
+| `timeless`              | `timeless__inner`, `timeless__content`, `timeless__title`                                                        |
+| `contact-us`            | `contact-us__form`, `contact-us__field`, `contact-us__control`, `contact-us__submit`                             |
+| `l-container`, `l-grid` | SMACSS layout-блоки; модифікатор `.l-grid--debug` показує межі колонок                                           |
 
-| Directory               | Responsibility                                          |
-| ----------------------- | ------------------------------------------------------- |
-| `src/pages/`            | Page entry points                                       |
-| `src/layouts/`          | Shared HTML document layout                             |
-| `src/components/`       | Header, hero, product sections, banner and contact form |
-| `src/mixins/`           | Responsive `<picture>` and grid-item Pug mixins         |
-| `src/styles/abstracts/` | Breakpoints, `mq()` mixin and design tokens             |
-| `src/styles/base/`      | Reset and typography                                    |
-| `src/styles/layout/`    | Container and responsive CSS Grid                       |
-| `src/styles/modules/`   | BEM component styles                                    |
-| `src/styles/state/`     | Interaction and state helpers                           |
-| `src/styles/theme/`     | CSS custom properties generated from tokens             |
-| `src/assets/`           | SVG icons and source imagery                            |
-| `scripts/`              | SVG optimization and responsive image generation        |
+Елементи блока позначаються `__element`, модифікатори — `--modifier`.
+Префікс `l-` зарезервований для layout, `is-` і `has-` — для станів.
+SCSS-правила обмежені вкладеністю до трьох рівнів; селектори з ID та
+`!important` заборонені Stylelint.
 
-### BEM decomposition
+## Архітектура стилів
 
-- `header`: `header__brand`, `header__actions`, `header__phone-link`,
-  `header__menu-open`; the no-JavaScript menu state is driven by a checkbox.
-- `hero`: `hero__picture`, `hero__content`, `hero__title`, `hero__link`.
-- `recommended`: `recommended__grid`, `recommended__card`,
-  `recommended__picture`, `recommended__name`.
-- `categories`: `categories__grid`, `categories__card`, `categories__picture`,
-  `categories__button`.
-- `campaign-banner`: `campaign-banner__picture`.
-- `timeless`: `timeless__inner`, `timeless__content`, `timeless__title`.
-- `contact-us`: `contact-us__form`, `contact-us__field`,
-  `contact-us__control`, `contact-us__submit`.
-- Layout utilities use the `l-` prefix, for example `.l-container` and
-  `.l-grid`; state classes use `is-` and `has-` prefixes.
+```text
+src/styles/
+├── abstracts/  # breakpoints, mq(), кольори, типографіка та сітка
+├── base/       # глобальний reset і типографіка HTML-елементів
+├── layout/     # .l-container і .l-grid
+├── modules/    # стилі окремих BEM-блоків, кожен блок у власному файлі
+├── state/      # стани is-* та has-* (готове місце для state-модифікаторів)
+├── theme/      # CSS custom properties із дизайн-токенів
+└── main.scss   # точка входу та порядок каскаду
+```
 
-## Responsive grid
+`main.scss` підключає категорії в такому порядку: abstracts, theme, base,
+layout, modules, state. Abstracts містить Sass-значення та міксини; theme
+перетворює дизайн-токени на CSS-змінні, доступні компонентам. Layout задає
+сітку до стилів модулів, а state-стилі підключаються останніми. Порядок
+визначає пріоритет рівноспецифічних правил; вищу специфічність він не скасовує.
 
-The `.l-container` and `.l-grid` layouts are mobile-first and use the shared
-`mq()` Sass mixin. The container is capped at 1260px.
+Міксин `mq()` задає mobile-first медіазапити на 744px і 1260px. Міксин
+`grid-item` додає елементам сітки колоночні span-и на мобільному, планшеті й
+десктопі. `responsive-picture` формує `<picture>`, `srcset`, `sizes`,
+`width`/`height` та режими завантаження.
 
-| Viewport       | Columns | Column width | Gutter | Side margin |
-| -------------- | ------: | -----------: | -----: | ----------: |
-| 320px mobile   |       2 |     Flexible |   20px |        20px |
-| 744px tablet   |       6 |         80px |   24px |        72px |
-| 1260px desktop |      12 |         63px |   24px |       120px |
+## Адаптивна сітка
 
-The category gallery uses two columns on mobile and alternating 8+4 / 4+8
-column spans on desktop. Add `.l-grid--debug` to a grid to outline its items.
+`.l-container` і `.l-grid` реалізовані на CSS Grid. Максимальна ширина
+контейнера — 1260px; на мобільному зберігаються дві колонки, на планшеті — шість,
+на десктопі — дванадцять. Галерея категорій має пари карток на мобільному та
+чергування span-ів 8+4 / 4+8 на десктопі.
 
-## Responsive screenshots
+| Viewport | Колонки | Ширина колонки | Gutter | Margin |
+| -------: | ------: | -------------: | -----: | -----: |
+|    320px |       2 |         гнучка |   20px |   20px |
+|    744px |       6 |           80px |   24px |   72px |
+|   1260px |      12 |           63px |   24px |  120px |
 
-The screenshots in `docs/screenshots/` are local-build viewport captures at
-320px, 744px and 1260px. They document the current layout, but are not
-PerfectPixel comparison results. Re-capture them after visual changes.
+## Зображення
 
-| 320px mobile                                                           | 744px tablet                                                           | 1260px desktop                                                           |
+Усі зображення залишені у форматі SVG відповідно до вимоги про SVG-only;
+фотографії містять вбудовані растрові дані. `npm run images` оптимізує SVG і
+генерує декілька SVG-розмірів для `srcset`. AVIF/WebP-варіанти не створюються.
+Hero використовує `fetchpriority="high"` без lazy loading; решта зображень —
+`loading="lazy"`.
+
+## Перевірки, деплой і звіт
+
+| Перевірка                                             | Результат                                                                                                            |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `npm run build`                                       | Успішно                                                                                                              |
+| `npm run lint`                                        | Успішно: Stylelint і Prettier                                                                                        |
+| Власні `<script>` у `dist/index.html` / UI-фреймворки | Не виявлені                                                                                                          |
+| W3C Nu Validator — локально зібраний HTML             | 0 помилок, 0 попереджень                                                                                             |
+| GitHub Pages deploy                                   | Неуспішний: GitHub Actions `deploy` повернув HTTP 404. Увімкнути Pages із джерелом GitHub Actions і повторити деплой |
+| PerfectPixel, 320/744/1260, різниця ≤ 5px             | Не підтверджено: потрібен живий деплой і контрольні кадри макета                                                     |
+| PageSpeed Insights, Mobile/Desktop                    | Не запускалося: опублікована сторінка недоступна                                                                     |
+
+Останній стан workflow можна переглянути в [GitHub Actions](https://github.com/KyrylRotar/landing-bang-olufsen/actions).
+W3C перевірка виконана для локального `dist/index.html`; це не скриншот
+перевірки URL опублікованого сайту. Скриншоти W3C і PageSpeed не додані,
+оскільки сторінка ще не опублікована; не підмінюйте їх локальними кадрами.
+
+### Локальні кадри production-збірки
+
+Це повносторінкові скриншоти локальної production-збірки, відданої під
+GitHub Pages base path. Вони не є PerfectPixel-накладанням із макетом.
+
+| 320px                                                                  | 744px                                                                  | 1260px                                                                   |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| ![Full-page local preview at 320px](docs/screenshots/viewport-320.png) | ![Full-page local preview at 744px](docs/screenshots/viewport-744.png) | ![Full-page local preview at 1260px](docs/screenshots/viewport-1260.png) |
+| ![Production build, viewport 320px](docs/screenshots/viewport-320.jpg) | ![Production build, viewport 744px](docs/screenshots/viewport-744.jpg) | ![Production build, viewport 1260px](docs/screenshots/viewport-1260.jpg) |
 
-## Validation and deployment
+## Інструменти
 
-Local production builds and lint checks:
-
-```sh
-npm run build
-npm run lint
-```
-
-The GitHub Actions workflow builds and deploys to GitHub Pages. Set the
-repository's **Settings → Pages → Build and deployment → Source** to
-**GitHub Actions** before expecting a live deployment. The latest recorded
-deployment attempt failed because GitHub Pages was not enabled for this
-repository (the deploy action returned HTTP 404). Until Pages is enabled and
-the workflow succeeds, deployed W3C Validator, PageSpeed Insights and
-PerfectPixel checks cannot be reported as completed. After deployment, check
-the page at 320px, 744px and 1260px; target a maximum 5px visual difference
-and PageSpeed scores of 90–100 on both mobile and desktop.
-
-## Tooling
-
-- Vite, Vituum and the Pug plugin generate the site.
-- Sass compiles SCSS; PostCSS runs Autoprefixer using the Browserslist targets
-  in `package.json`.
-- SVGO optimizes SVG assets.
-- Prettier and Stylelint format and check source files.
-- Husky and lint-staged run focused checks before commits.
+- Vite, Vituum і Pug генерують сторінку.
+- Sass компілює SCSS; PostCSS запускає Autoprefixer за Browserslist у
+  `package.json`.
+- SVGO оптимізує SVG.
+- Prettier і Stylelint форматують і перевіряють код.
+- Husky та lint-staged запускають перевірки перед комітом.

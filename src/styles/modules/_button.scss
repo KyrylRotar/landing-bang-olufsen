@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 24px;
+  border: 0;
+  border-radius: 28px;
+  color: var(--color-ink-strong);
+  background-color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 100ms ease;
+
+  &:hover {
+    background-color: #e87912;
+  }
+
+  &:active {
+    transform: scale(0.97);
+    background-color: #d96808;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
