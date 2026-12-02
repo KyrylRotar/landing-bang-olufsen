@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import { optimize } from 'svgo';
 
 const projectRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -15,66 +15,37 @@ const sourceDirectory = path.join(
   'source',
 );
 const outputDirectory = path.join(projectRoot, 'public', 'images');
-const supportedExtensions = new Set([
-  '.jpg',
-  '.jpeg',
-  '.png',
-  '.webp',
-  '.avif',
-  '.tif',
-  '.tiff',
-]);
-const targetWidths = [400, 800, 1200];
 
 await fs.mkdir(outputDirectory, { recursive: true });
 
 const sourceFiles = (
-  await fs.readdir(sourceDirectory, { withFileTypes: true }).catch((error) => {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  })
-).filter(
-  (entry) =>
-    entry.isFile() &&
-    supportedExtensions.has(path.extname(entry.name).toLowerCase()),
-);
+  await fs.readdir(sourceDirectory, { withFileTypes: true })
+).filter((entry) => entry.isFile() && path.extname(entry.name) === '.svg');
+const sourceNames = new Set(sourceFiles.map((entry) => entry.name));
 
-if (sourceFiles.length === 0) {
-  console.log(
-    `No source images found in ${path.relative(projectRoot, sourceDirectory)}.`,
-  );
-} else {
-  for (const entry of sourceFiles) {
-    const sourcePath = path.join(sourceDirectory, entry.name);
-    const name = path.parse(entry.name).name;
-    const metadata = await sharp(sourcePath).metadata();
-    const widths = targetWidths.filter((width) => width < metadata.width);
-    widths.push(metadata.width);
-
-    for (const width of [...new Set(widths)]) {
-      const resized = sharp(sourcePath).resize({
-        width,
-        withoutEnlargement: true,
-      });
-      const prefix = `${name}-${width}`;
-
-      await Promise.all([
-        resized
-          .clone()
-          .avif()
-          .toFile(path.join(outputDirectory, `${prefix}.avif`)),
-        resized
-          .clone()
-          .webp()
-          .toFile(path.join(outputDirectory, `${prefix}.webp`)),
-        resized
-          .clone()
-          .flatten({ background: '#ffffff' })
-          .jpeg()
-          .toFile(path.join(outputDirectory, `${prefix}.jpg`)),
-      ]);
-    }
-
-    console.log(`Optimized ${entry.name}`);
+for (const entry of await fs.readdir(outputDirectory, {
+  withFileTypes: true,
+})) {
+  if (entry.isFile() && !sourceNames.has(entry.name)) {
+    await fs.unlink(path.join(outputDirectory, entry.name));
   }
+}
+
+for (const entry of sourceFiles) {
+  const sourcePath = path.join(sourceDirectory, entry.name);
+  const source = await fs.readFile(sourcePath, 'utf8');
+
+  if (/href=["'](?!data:|#)[^"']+\.(?:png|jpe?g|webp|avif)["']/i.test(source)) {
+    throw new Error(
+      `${entry.name} references a separate raster image; embed the image data in the SVG.`,
+    );
+  }
+
+  const result = optimize(source, {
+    path: sourcePath,
+    multipass: true,
+  });
+
+  await fs.writeFile(path.join(outputDirectory, entry.name), result.data);
+  console.log(`Optimized ${entry.name}`);
 }

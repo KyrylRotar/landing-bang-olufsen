@@ -20,15 +20,16 @@ npm run format
 npm run lint
 ```
 
-Place original raster images in `src/assets/images/source/`. The `images`
-command creates AVIF, WebP, and JPEG variants in `public/images/`.
+Place self-contained SVG images in `src/assets/images/source/`. The `images`
+command optimizes SVG files and copies them to `public/images/`; no raster
+variants are generated.
 
 ## Tooling
 
 - Vite builds and serves the project; Vituum and its Pug plugin generate HTML.
 - Sass provides SCSS preprocessing. PostCSS runs Autoprefixer using the
   Browserslist targets in `package.json`.
-- Sharp is used by the image optimization script.
+- SVGO optimizes SVG image assets.
 - Prettier and Stylelint check and format source files.
 - Husky and lint-staged run focused checks before commits.
 - GitHub Actions builds and deploys the site to GitHub Pages.
