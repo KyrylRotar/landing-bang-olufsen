@@ -33,8 +33,8 @@
     }
 
     @include mq(desktop) {
-      grid-column: 3 / span 8;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
   }
 
@@ -62,8 +62,9 @@
     }
 
     @include mq(desktop) {
-      grid-column: span 4;
-      font-size: clamp(2.25rem, 4vw, 3rem);
+      grid-column: span 6;
+      font-size: 3rem;
+      line-height: 1;
     }
   }
 
@@ -79,7 +80,9 @@
     }
 
     @include mq(desktop) {
-      grid-column: span 4;
+      grid-column: span 6;
+      font-size: 1rem;
+      line-height: 1.4;
     }
   }
 }

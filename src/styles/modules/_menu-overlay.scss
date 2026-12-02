@@ -90,6 +90,15 @@
 
     &:hover {
       color: var(--color-ink-muted);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+
+    &:focus-visible {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
     }
   }
 

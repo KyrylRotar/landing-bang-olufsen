@@ -70,6 +70,10 @@
     border-radius: 8px;
     color: var(--color-page);
     min-height: 56px;
+
+    @include mq(desktop) {
+      padding-inline: 48px;
+    }
   }
 
   &__image-link:focus-visible,
