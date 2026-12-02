@@ -1,0 +1,146 @@
+@use '../abstracts' as *;
+
+.contact-us {
+  display: grid;
+  gap: 40px;
+  padding-block: 80px;
+
+  @include mq(tablet) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: 112px;
+  }
+
+  @include mq(desktop) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  &__intro {
+    @include mq(tablet) {
+      grid-column: span 2;
+    }
+
+    @include mq(desktop) {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  &__eyebrow {
+    margin: 0 0 12px;
+    color: var(--color-ink-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--color-ink-strong);
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    line-height: 1.15;
+  }
+
+  &__description {
+    margin: 20px 0 24px;
+    color: var(--color-ink-muted);
+  }
+
+  &__details {
+    display: grid;
+    gap: 12px;
+    font-style: normal;
+  }
+
+  &__detail {
+    width: fit-content;
+    color: var(--color-ink-strong);
+    font-weight: 600;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+
+  &__detail:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  &__form {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+
+    @include mq(tablet) {
+      grid-column: 3 / span 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: 6 / span 7;
+    }
+  }
+
+  &__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__field--message {
+    grid-column: 1 / -1;
+  }
+
+  &__label {
+    color: var(--color-ink-strong);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-ink-strong);
+    background-color: var(--color-page);
+    font: inherit;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+
+  &__control--textarea {
+    min-height: 144px;
+    resize: vertical;
+  }
+
+  &__control:where(:user-valid, :valid:focus) {
+    border-color: #287a45;
+  }
+
+  &__control:where(:user-invalid, :invalid:focus) {
+    border-color: #b42318;
+    background-color: #fff8f7;
+    box-shadow: 0 0 0 1px #b42318;
+  }
+
+  &__control:hover {
+    border-color: var(--color-ink-muted);
+  }
+
+  &__control:focus-visible {
+    border-color: var(--color-focus);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &__submit {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-us__control {
+    transition: none;
+  }
+}

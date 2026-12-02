@@ -1,0 +1,51 @@
+section#contact-us.contact-us.l-container(aria-labelledby='contact-us-title')
+  .contact-us__intro
+    p.contact-us__eyebrow Get in touch
+    h2#contact-us-title.contact-us__title Contact us
+    p.contact-us__description
+      | Have a question about our products? Send us a message or contact our team directly.
+
+    address.contact-us__details
+      a.contact-us__detail(href='tel:+12345555555') +1 234 555-55-55
+      a.contact-us__detail(href='mailto:info@bang-olufsen.com') info@bang-olufsen.com
+
+  form.contact-us__form(
+    action='mailto:info@bang-olufsen.com',
+    method='post',
+    enctype='text/plain'
+  )
+    .contact-us__field
+      label.contact-us__label(for='contact-name') Name
+      input#contact-name.contact-us__control(
+        type='text',
+        name='name',
+        autocomplete='name',
+        required
+      )
+
+    .contact-us__field
+      label.contact-us__label(for='contact-email') Email
+      input#contact-email.contact-us__control(
+        type='email',
+        name='email',
+        autocomplete='email',
+        required
+      )
+
+    .contact-us__field
+      label.contact-us__label(for='contact-phone') Phone
+      input#contact-phone.contact-us__control(
+        type='tel',
+        name='phone',
+        autocomplete='tel'
+      )
+
+    .contact-us__field.contact-us__field--message
+      label.contact-us__label(for='contact-message') Message
+      textarea#contact-message.contact-us__control.contact-us__control--textarea(
+        name='message',
+        rows='5',
+        required
+      )
+
+    button.button.contact-us__submit(type='submit') Send message
