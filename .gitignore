@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Generated image variants
+public/images/
