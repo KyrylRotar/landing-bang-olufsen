@@ -5,7 +5,7 @@
   background-color: var(--color-timeless);
 
   @include mq(tablet) {
-    padding-block: 112px;
+    padding-block: 120px;
   }
 
   &__inner {
@@ -15,6 +15,7 @@
 
     @include mq(tablet) {
       grid-template-columns: repeat(6, minmax(0, 1fr));
+      min-height: 0;
     }
 
     @include mq(desktop) {
@@ -24,11 +25,16 @@
 
   &__content {
     @include mq(tablet) {
-      grid-column: 2 / span 4;
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
     }
 
     @include mq(desktop) {
       grid-column: 3 / span 8;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
     }
   }
 
@@ -47,11 +53,33 @@
     color: var(--color-ink-strong);
     font-size: clamp(2.25rem, 6vw, 4rem);
     line-height: 1.08;
+
+    @include mq(tablet) {
+      grid-column: span 3;
+      max-width: none;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+      font-size: clamp(2.25rem, 4vw, 3rem);
+    }
   }
 
   &__description {
     max-width: 54ch;
     margin: 20px 0 28px;
     color: var(--color-ink-muted);
+
+    @include mq(tablet) {
+      grid-column: span 3;
+      max-width: none;
+      margin: 0;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
   }
 }
