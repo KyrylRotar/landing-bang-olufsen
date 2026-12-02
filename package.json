@@ -6,7 +6,7 @@
   "description": "Bang & Olufsen landing page project scaffold",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run images && vite build && node scripts/check-built-assets.js",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.js",
     "format": "prettier --write .",

@@ -23,6 +23,8 @@ npm run format
 npm run images
 ```
 
+`npm run build` спершу генерує оптимізовані SVG, а після Vite-збірки перевіряє
+фізичну наявність усіх зображень і відповідність їхніх шляхів у HTML.
 `npm run lint` запускає Stylelint і перевірку Prettier (`prettier --check .`).
 `npm run format` форматує файли Prettier. GitHub Actions збирає та розгортає
 сайт у Pages; перед деплоєм у **Settings → Pages → Build and deployment →
@@ -34,9 +36,9 @@ Source** потрібно вибрати **GitHub Actions**.
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `header`                | `header__brand`, `header__actions`, `header__phone-link`, `header__menu-open`; навігація без власного JavaScript |
 | `menu-overlay`          | `menu-overlay__container`, `menu-overlay__list`, `menu-overlay__link`, `menu-overlay__close`                     |
-| `hero`                  | `hero__picture`, `hero__content`, `hero__title`, `hero__link`                                                    |
+| `hero`                  | `hero__picture`, `hero__content`, `hero__title`                                                                  |
 | `recommended`           | `recommended__grid`, `recommended__card`, `recommended__picture`, `recommended__name`                            |
-| `categories`            | `categories__grid`, `categories__card`, `categories__picture`, `categories__button`                              |
+| `categories`            | `categories__grid`, `categories__card`, `categories__picture`, `categories__view-all`                            |
 | `button`                | Спільні стани кнопок: default, hover, pressed, focus                                                             |
 | `campaign-banner`       | Повноширинне промозображення фіксованої висоти                                                                   |
 | `timeless`              | `timeless__inner`, `timeless__content`, `timeless__title`                                                        |

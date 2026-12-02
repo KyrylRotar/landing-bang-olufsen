@@ -3,6 +3,7 @@ mixin responsive-picture(image, alt, width, height, candidates, sizes, className
   picture(class=className)
     source(type='image/svg+xml', srcset=srcset, sizes=sizes)
     img(
+      class=`${className}-image`,
       src=`images/${image}-${width}.svg`,
       srcset=srcset,
       sizes=sizes,

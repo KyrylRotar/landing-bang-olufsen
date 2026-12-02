@@ -5,7 +5,7 @@ section#recommended.recommended.l-container(aria-labelledby='recommended-title')
 
   .l-grid.recommended__grid
     each product in recommendedProducts
-      +grid-item(1, 3, 3)
+      +grid-item(2, 6, 4)
         article.recommended__card
           +responsive-picture(
             product.image,
@@ -13,7 +13,9 @@ section#recommended.recommended.l-container(aria-labelledby='recommended-title')
             1200,
             1200,
             [400, 800, 1200],
-            '(min-width: 1260px) 237px, (min-width: 744px) 288px, 130px',
+            '(min-width: 1260px) 324px, (min-width: 744px) 600px, 280px',
             'recommended__picture',
           )
           h3.recommended__name= product.name
+          p.recommended__description= product.description
+          p.recommended__price= product.price

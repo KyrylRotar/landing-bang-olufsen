@@ -26,3 +26,29 @@
     }
   }
 }
+
+.l-grid__item {
+  grid-column: span 1;
+}
+
+@for $span from 1 through 12 {
+  .l-grid__item--span-#{$span} {
+    grid-column: span #{$span};
+  }
+}
+
+@include mq(tablet) {
+  @for $span from 1 through 6 {
+    .l-grid__item--tablet-#{$span} {
+      grid-column: span #{$span};
+    }
+  }
+}
+
+@include mq(desktop) {
+  @for $span from 1 through 12 {
+    .l-grid__item--desktop-#{$span} {
+      grid-column: span #{$span};
+    }
+  }
+}

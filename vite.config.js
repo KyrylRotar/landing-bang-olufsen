@@ -24,8 +24,8 @@ const renamePugHtmlOutput = () => ({
   },
 });
 
-export default ({ command }) => ({
-  base: command === 'serve' ? '/' : '/landing-bang-olufsen/',
+export default ({ command, isPreview }) => ({
+  base: command === 'serve' && !isPreview ? '/' : '/landing-bang-olufsen/',
   plugins: [
     vituum({
       imports: {

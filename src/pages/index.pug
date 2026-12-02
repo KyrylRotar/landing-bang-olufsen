@@ -7,8 +7,17 @@ block content
   include ../mixins/responsive-picture.pug
   include ../mixins/grid-item.pug
 
-  - const recommendedProducts = [{ image: 'recommended-product-01', name: 'Wireless speaker', alt: 'Bang & Olufsen wireless speaker' }, { image: 'recommended-product-02', name: 'Wireless headphones', alt: 'Bang & Olufsen wireless headphones' }, { image: 'recommended-product-03', name: 'Soundbar', alt: 'Bang & Olufsen soundbar' }, { image: 'recommended-product-04', name: 'Portable speaker', alt: 'Bang & Olufsen portable speaker' }]
-  - const categories = [{ image: 'recommended-product-05', title: 'Speakers', alt: 'Bang & Olufsen home speaker', description: 'Beautifully crafted sound for every room.' }, { image: 'recommended-product-06', title: 'Headphones', alt: 'Bang & Olufsen headphones', description: 'Personal listening, elevated.' }, { image: 'recommended-product-07', title: 'Televisions', alt: 'Bang & Olufsen television', description: 'A cinematic view, framed by sound.' }, { image: 'recommended-product-08', title: 'Accessories', alt: 'Bang & Olufsen audio accessories', description: 'The finishing touch to your listening experience.' }]
+  -
+    const recommendedProducts = [
+      { image: 'recommended-product-01', name: 'Beosound A5', description: 'Huge sound anywhere – in the home or outdoors. Beosound A5 is a Wi-Fi and Bluetooth speaker with long-lasting battery and wireless charging built in.', price: '$ 1299.00', alt: 'Beosound A5 wireless speaker in natural aluminium and woven brown front' },
+      { image: 'recommended-product-02', name: 'Beoplay HX', description: 'Wireless noise-cancelling headphones. Listen in comfort whether you’re on a call, working from home or taking a moment for yourself.', price: '$ 499.00', alt: 'Black Beoplay HX wireless headphones' },
+      { image: 'recommended-product-03', name: 'Beosound Theatre', description: 'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV, and last for generations.', price: '$ 3199.00', alt: 'Beosound Theatre soundbar in dark aluminium' },
+    ];
+    const categories = [
+      { title: 'Portable speakers', desktopSpans: [8, 4], products: [{ image: 'recommended-product-04', alt: 'Portable Bang & Olufsen speaker with orange carry cord' }, { image: 'recommended-product-05', alt: 'Rugged cylindrical portable Bang & Olufsen speaker' }] },
+      { title: 'Earphones', desktopSpans: [4, 8], products: [{ image: 'recommended-product-06', alt: 'Bang & Olufsen wireless earphones with charging case' }, { image: 'recommended-product-07', alt: 'Bang & Olufsen wireless earphones with open charging case' }] },
+      { title: 'Smart Home', desktopSpans: [8, 4], products: [{ image: 'recommended-product-08', alt: 'Circular Bang & Olufsen smart home speaker' }, { image: 'recommended-product-09', alt: 'Compact Bang & Olufsen smart home speaker' }] },
+    ];
 
   include ../components/header.pug
   include ../components/menu-overlay.pug
