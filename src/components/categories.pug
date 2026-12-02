@@ -3,7 +3,7 @@ section#products.categories.l-container(aria-labelledby='categories-title')
     h2#categories-title.categories__title Sound. Vision. It's your pick.
 
   .categories__grid
-    each category, categoryIndex in categories
+    each category in categories
       article.categories__card
         .categories__products.l-grid
           each product, productIndex in category.products
@@ -18,7 +18,7 @@ section#products.categories.l-container(aria-labelledby='categories-title')
                   1200,
                   1200,
                   [400, 800, 1200],
-                  '(min-width: 1260px) 672px, (min-width: 744px) 288px, 130px',
+                  `(min-width: 1260px) ${category.desktopSpans[productIndex] === 8 ? '672px' : '324px'}, (min-width: 744px) 288px, 130px`,
                   'categories__picture',
                 )
         h3.categories__name= category.title

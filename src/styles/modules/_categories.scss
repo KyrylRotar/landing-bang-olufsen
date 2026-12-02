@@ -31,13 +31,7 @@
   }
 
   &__products {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-
-    @include mq(tablet) {
-      gap: 24px;
-    }
+    min-width: 0;
   }
 
   &__image-link {
@@ -71,13 +65,11 @@
   }
 
   &__view-all {
-    width: 100%;
+    width: min(100%, 324px);
     margin-top: 32px;
-    border-radius: 4px;
-
-    @include mq(tablet) {
-      width: calc(50% - 12px);
-    }
+    border-radius: 8px;
+    color: var(--color-page);
+    min-height: 56px;
   }
 
   &__image-link:focus-visible,
