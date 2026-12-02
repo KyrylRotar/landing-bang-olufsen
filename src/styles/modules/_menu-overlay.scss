@@ -1,0 +1,131 @@
+@use '../abstracts' as *;
+
+.menu-overlay {
+  position: fixed;
+  z-index: 2;
+  visibility: hidden;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  inset: 0;
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+
+  &__container {
+    min-height: 100%;
+    padding-block: 24px 40px;
+  }
+
+  &__top {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__brand {
+    display: inline-flex;
+    width: 144px;
+    color: var(--color-ink);
+
+    @include mq(tablet) {
+      width: 180px;
+    }
+
+    @include mq(desktop) {
+      width: 228px;
+    }
+  }
+
+  &__logo {
+    width: 100%;
+    height: auto;
+  }
+
+  &__close {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  &__list {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0 32px;
+    padding: 0;
+    list-style: none;
+
+    @include mq(tablet) {
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @include mq(desktop) {
+      gap: 16px;
+      margin-top: 32px;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    color: var(--color-ink);
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-compact);
+    text-decoration: none;
+    transition: color 160ms ease;
+
+    @include mq(tablet) {
+      font-size: 3rem;
+    }
+
+    @include mq(desktop) {
+      font-size: 4rem;
+    }
+
+    &:hover {
+      color: var(--color-ink-muted);
+    }
+  }
+
+  &__phone {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 10px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+}
+
+.header__menu-control:checked ~ .menu-overlay {
+  visibility: visible;
+  opacity: 1;
+}
+
+.header__menu-control:focus-visible:checked
+  ~ .menu-overlay
+  .menu-overlay__close {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.menu-overlay :focus-visible,
+.header__phone-link:focus-visible,
+.header__menu-open:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .menu-overlay__link,
+  .header__phone-number,
+  .header__menu-icon {
+    transition-duration: 0.01ms;
+  }
+}

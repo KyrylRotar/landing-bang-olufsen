@@ -1,0 +1,44 @@
+- const menuId = 'site-menu-toggle';
+
+input#site-menu-toggle.header__menu-control(
+  type='checkbox',
+  aria-label='Перемкнути меню',
+  aria-controls='site-menu'
+)
+header.header
+  .l-container.header__inner
+    a.header__brand(href='/', aria-label='Bang & Olufsen — на головну')
+      img.header__logo(
+        src='/src/assets/icons/logo.svg',
+        alt='Bang & Olufsen',
+        width='228',
+        height='24'
+      )
+
+    .header__actions
+      a.header__phone-link(
+        href='tel:+12345555555',
+        aria-label='Зателефонувати: +1 234 555-55-55'
+      )
+        img.header__phone-icon(
+          src='/src/assets/icons/icon-phone-call.svg',
+          alt='',
+          width='24',
+          height='24'
+        )
+        span.header__phone-number +1 234 555-55-55
+
+      label.header__menu-open(for=menuId, aria-label='Відкрити меню')
+        span.header__visually-hidden Відкрити меню
+        img.header__menu-icon.header__menu-icon--default(
+          src='/src/assets/icons/icon-burger-menu.svg',
+          alt='',
+          width='24',
+          height='24'
+        )
+        img.header__menu-icon.header__menu-icon--hover(
+          src='/src/assets/icons/icon-burger-menu-hover.svg',
+          alt='',
+          width='24',
+          height='24'
+        )

@@ -1,0 +1,34 @@
+nav#site-menu.menu-overlay(aria-label='Головна навігація')
+  .l-container.menu-overlay__container
+    .menu-overlay__top
+      a.menu-overlay__brand(href='/', aria-label='Bang & Olufsen — на головну')
+        img.menu-overlay__logo(
+          src='/src/assets/icons/logo.svg',
+          alt='Bang & Olufsen',
+          width='228',
+          height='24'
+        )
+
+      label.menu-overlay__close(
+        for='site-menu-toggle',
+        aria-label='Закрити меню'
+      )
+        span.header__visually-hidden Закрити меню
+        img(
+          src='/src/assets/icons/icon-close.svg',
+          alt='',
+          width='24',
+          height='24'
+        )
+
+    ul.menu-overlay__list
+      li.menu-overlay__item
+        a.menu-overlay__link(href='#recommended') Recommended
+      li.menu-overlay__item
+        a.menu-overlay__link(href='#products') Products
+      li.menu-overlay__item
+        a.menu-overlay__link(href='#timeless') Our story
+      li.menu-overlay__item
+        a.menu-overlay__link(href='#contact-us') Contact
+
+    a.menu-overlay__phone(href='tel:+12345555555') Call to order: +1 234 555-55-55
