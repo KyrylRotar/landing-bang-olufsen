@@ -121,7 +121,7 @@ GitHub Pages base path. Вони не є PerfectPixel-накладанням і�
 
 | 320px                                                                  | 744px                                                                  | 1260px                                                                   |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| ![Production build, viewport 320px](docs/screenshots/viewport-320.jpg) | ![Production build, viewport 744px](docs/screenshots/viewport-744.jpg) | ![Production build, viewport 1260px](docs/screenshots/viewport-1260.jpg) |
+| ![Production build, viewport 320px](docs/screenshots/viewport-320.png) | ![Production build, viewport 744px](docs/screenshots/viewport-744.png) | ![Production build, viewport 1260px](docs/screenshots/viewport-1260.png) |
 
 ## Інструменти
 
