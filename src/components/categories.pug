@@ -15,8 +15,8 @@ section#products.categories.l-container(aria-labelledby='categories-title')
                 +responsive-picture(
                   product.image,
                   product.alt,
-                  1200,
-                  1200,
+                  product.width || 1200,
+                  product.height || 1200,
                   [400, 800, 1200],
                   `(min-width: 1260px) ${category.desktopSpans[productIndex] === 6 ? '498px' : '324px'}, (min-width: 744px) 288px, 130px`,
                   'categories__picture',
