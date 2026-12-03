@@ -30,7 +30,7 @@
     color: var(--color-ink);
 
     @include mq(tablet) {
-      width: 180px;
+      width: 228px;
     }
 
     @include mq(desktop) {
@@ -61,13 +61,13 @@
     list-style: none;
 
     @include mq(tablet) {
-      gap: 12px;
-      margin-top: 24px;
+      gap: 24px;
+      margin: 76px 0 0;
     }
 
     @include mq(desktop) {
       gap: 16px;
-      margin-top: 32px;
+      margin: 32px 0;
     }
   }
 
@@ -81,7 +81,7 @@
     transition: color 160ms ease;
 
     @include mq(tablet) {
-      font-size: 3rem;
+      font-size: 1.5rem;
     }
 
     @include mq(desktop) {
@@ -102,12 +102,32 @@
     }
   }
 
+  &__contact {
+    display: grid;
+    gap: 14px;
+
+    @include mq(tablet) {
+      margin-top: 52px;
+    }
+  }
+
+  &__phone-number,
   &__phone {
     display: inline-block;
-    min-height: 44px;
-    padding-block: 10px;
+    min-height: auto;
+    padding: 0;
     color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
     text-decoration: none;
+  }
+
+  &__phone {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-transform: uppercase;
   }
 }
 
